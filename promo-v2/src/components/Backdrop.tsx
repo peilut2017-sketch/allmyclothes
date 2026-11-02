@@ -1,8 +1,8 @@
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
 
-/** רקע בהיר ואופטימי עם כתמי צבע רכים שנעים לאט (פרלקסה). tint משנה את גוון הכתמים לפי סצנה */
-export function Backdrop({ f, tint = ['#fde68a', '#bae6fd', '#fbcfe8'], drift = 1 }: { f: number; tint?: string[]; drift?: number }) {
+/** רקע ניטרלי-בהיר בשפת העיצוב החדשה (משטחי Apple), עם הילות צבע רכות שנעות לאט. tint משנה את גוון ההילות לפי סצנה */
+export function Backdrop({ f, tint = ['#ffd29a', '#d7e3f7', '#f1dbe8'], drift = 1 }: { f: number; tint?: string[]; drift?: number }) {
   const t = f / 30;
   const blobs = [
     { x: 160, y: 300, r: 520, c: tint[0], sx: 40, sy: 30, p: 0 },
@@ -10,7 +10,7 @@ export function Backdrop({ f, tint = ['#fde68a', '#bae6fd', '#fbcfe8'], drift = 
     { x: 260, y: 1600, r: 600, c: tint[2], sx: 45, sy: 35, p: 4 },
   ];
   return (
-    <AbsoluteFill style={{ background: 'linear-gradient(180deg, #fdfbf7 0%, #faf5ec 55%, #f8efe0 100%)', overflow: 'hidden' }}>
+    <AbsoluteFill style={{ background: 'linear-gradient(180deg, #fbfbfd 0%, #f4f4f7 55%, #ececf0 100%)', overflow: 'hidden' }}>
       {blobs.map((b, i) => (
         <div
           key={i}
@@ -22,7 +22,7 @@ export function Backdrop({ f, tint = ['#fde68a', '#bae6fd', '#fbcfe8'], drift = 
             height: b.r,
             borderRadius: '50%',
             background: b.c,
-            opacity: 0.38,
+            opacity: 0.42,
             filter: 'blur(90px)',
           }}
         />
@@ -48,7 +48,7 @@ export function AppIcon({ size, style }: { size: number; style?: React.CSSProper
         height: size,
         borderRadius: size * 0.22,
         background: 'linear-gradient(160deg, #fbbf24 0%, #f59e0b 55%, #e98a06 100%)',
-        boxShadow: `0 ${size * 0.12}px ${size * 0.3}px rgba(217,119,6,0.35), inset 0 ${size * 0.02}px 0 rgba(255,255,255,0.35)`,
+        boxShadow: `0 ${size * 0.12}px ${size * 0.3}px rgba(239,138,0,0.3), inset 0 ${size * 0.02}px 0 rgba(255,255,255,0.35)`,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',

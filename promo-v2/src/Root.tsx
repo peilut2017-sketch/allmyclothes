@@ -15,7 +15,7 @@ export const RemotionRoot: React.FC = () => {
         ))}
       </Folder>
       <Folder name="Dev">
-        <Composition id="ScreensTest" component={ScreensTest} durationInFrames={1} fps={30} width={1800} height={1800} />
+        <Composition id="ScreensTest" component={ScreensTest} durationInFrames={1} fps={30} width={3100} height={1800} />
       </Folder>
     </>
   );

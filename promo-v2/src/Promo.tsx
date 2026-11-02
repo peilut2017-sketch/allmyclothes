@@ -24,8 +24,8 @@ export const SCENES: { id: SceneId; C: React.FC }[] = [
   { id: 'cta', C: S8Cta },
 ];
 
-const WARM = ['#fde68a', '#fbcfe8', '#bae6fd'];
-const COOL = ['#bae6fd', '#c7d2fe', '#e0f2fe'];
+const WARM = ['#ffd29a', '#f1dbe8', '#d7e3f7'];
+const COOL = ['#cfe6fb', '#dcdcf6', '#e3f1fb'];
 
 function mix(a: string, b: string, t: number) {
   const pa = parseInt(a.slice(1), 16);
@@ -49,7 +49,7 @@ export const Promo: React.FC<PromoProps> = ({ withVoiceover }) => {
   useFonts();
   const vo = withVoiceover ?? CFG.voiceover.enabled;
   return (
-    <AbsoluteFill style={{ background: '#faf7f2' }}>
+    <AbsoluteFill style={{ background: '#f2f2f5' }}>
       <GlobalBackdrop />
       {SCENES.map(({ id, C }) => (
         <Sequence key={id} from={sceneStart(id)} durationInFrames={sceneFrames(id)} name={id}>

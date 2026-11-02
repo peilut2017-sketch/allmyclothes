@@ -2,7 +2,7 @@ import React from 'react';
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
 import { TitleBlock } from '../components/Headline';
 import { Phone, Tap, lerpPose, PHONE_W, PHONE_H, SCREEN_W, SCREEN_H } from '../components/Phone';
-import { SHOP_TAPS, ShoppingScreen, SwapScreen } from '../app/screens';
+import { SHOP_TAPS, ShoppingScreen, SwapScreen, gapAddY } from '../app/screens';
 import { ProductShot } from '../app/ui';
 import { GAP_ROW, KIDS, SHOP_LIST, itemById } from '../app/data';
 import { Garment } from '../components/Garment';
@@ -26,7 +26,7 @@ function MissingCard({ x, y, p, kind, color, accent, label, kid, status }: { x: 
         width: 330,
         borderRadius: 34,
         background: '#fff',
-        boxShadow: '0 24px 50px rgba(80,50,10,0.16), 0 4px 12px rgba(80,50,10,0.08)',
+        boxShadow: '0 2px 4px rgba(0,0,0,0.05), 0 22px 54px rgba(0,0,0,0.11)',
         overflow: 'hidden',
         transform: `scale(${p})`,
         opacity: clamp(p * 1.5),
@@ -34,8 +34,8 @@ function MissingCard({ x, y, p, kind, color, accent, label, kid, status }: { x: 
         fontFamily: FONT,
       }}
     >
-      <div style={{ height: 230, display: 'flex', alignItems: 'center', justifyContent: 'center', background: status === 'missing' ? 'repeating-linear-gradient(135deg,#fffaf0 0 18px,#fdf3e1 18px 36px)' : '#fffbeb', position: 'relative' }}>
-        <div style={{ position: 'absolute', inset: 18, borderRadius: 24, border: `3px dashed ${status === 'missing' ? C.amber300 : 'transparent'}` }} />
+      <div style={{ height: 230, display: 'flex', alignItems: 'center', justifyContent: 'center', background: status === 'missing' ? 'repeating-linear-gradient(135deg,#f7f7f9 0 18px,#efeff3 18px 36px)' : '#fff7ec', position: 'relative' }}>
+        <div style={{ position: 'absolute', inset: 18, borderRadius: 24, border: `3px dashed ${status === 'missing' ? C.g300 : 'transparent'}` }} />
         <div style={{ opacity: status === 'missing' ? 0.45 : 1, filter: status === 'missing' ? 'grayscale(0.4)' : undefined }}>
           <Garment kind={kind} color={color} accent={accent} size={180} />
         </div>
@@ -49,7 +49,7 @@ function MissingCard({ x, y, p, kind, color, accent, label, kid, status }: { x: 
         </div>
         <div style={{ marginTop: 10 }}>
           {status === 'missing' ? (
-            <span style={{ borderRadius: 99, background: C.amber100, color: C.amber800, padding: '6px 18px', fontSize: 26, fontWeight: 700 }}>{copy('shopping', 'missing')} לחורף</span>
+            <span style={{ borderRadius: 99, background: 'rgba(239,138,0,0.12)', color: C.accentHi, padding: '6px 18px', fontSize: 26, fontWeight: 700 }}>{copy('shopping', 'missing')} לחורף</span>
           ) : (
             <span style={{ borderRadius: 99, background: C.emerald100, color: C.emerald800, padding: '6px 18px', fontSize: 26, fontWeight: 700 }}>✓ ברשימת הקניות</span>
           )}
@@ -85,7 +85,7 @@ export const S6Shopping: React.FC = () => {
 
   // ✓ על השורה – אחרי ההוספה מגפי הגשם בשורה 1, ואחרי שהם יוצאים הסוודר עולה לשורה 1
   const taps = [
-    { at: b('tapAdd'), ...SHOP_TAPS.addGap },
+    { at: b('tapAdd'), x: SHOP_TAPS.addGap.x, y: gapAddY(SHOP_LIST.length) },
     { at: b('tapCheck1'), ...SHOP_TAPS.check(1) },
     { at: b('tapCheck2'), ...SHOP_TAPS.check(1) },
   ];
@@ -111,7 +111,7 @@ export const S6Shopping: React.FC = () => {
   const suckT = ease(f, b('tapAdd') + 1, b('inserted') + 2, easeIn);
   const card1Visible = f < b('inserted') + 2;
   // מיקום השורה החדשה בטלפון, במרחב הקומפוזיציה
-  const rowScreen = { x: 195, y: 152 };
+  const rowScreen = { x: 195, y: SHOP_TAPS.check(0).y };
   const target = {
     x: pose.x + (rowScreen.x - SCREEN_W / 2) * pose.s,
     y: pose.y + (rowScreen.y - SCREEN_H / 2) * pose.s,

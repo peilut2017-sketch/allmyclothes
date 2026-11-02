@@ -2,7 +2,7 @@ import React from 'react';
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
 import { TitleBlock } from '../components/Headline';
 import { Phone, Tap, lerpPose } from '../components/Phone';
-import { COND_TAPS, ConditionSheet, SWAP_TAPS, SwapScreen, TRANSFER_TAPS, TransferSheet } from '../app/screens';
+import { COND_TAPS, ConditionSheet, SWAP_TAPS, SwapScreen, TRANSFER_TAPS, TransferSheet, DetailScreen } from '../app/screens';
 import { itemById } from '../app/data';
 import { FPS, beat, copy, scene } from '../config';
 import { clamp, ease, easeInOut, lerp, rnd, spr } from '../anim';
@@ -81,8 +81,8 @@ export const S5Season: React.FC = () => {
     { at: b('tapKeep'), ...SWAP_TAPS.keep },
     { at: b('tapCond'), ...COND_TAPS.n(8) },
     { at: b('tapTransfer'), ...SWAP_TAPS.transfer },
-    { at: b('tapChild'), ...TRANSFER_TAPS.moishi },
-    { at: b('tapSkip'), ...COND_TAPS.close },
+    { at: b('tapChild'), ...TRANSFER_TAPS.swapMoishi },
+    { at: b('tapSkip'), ...COND_TAPS.skip },
     { at: b('tapOutgrown'), ...SWAP_TAPS.outgrown },
   ];
 
@@ -108,14 +108,14 @@ export const S5Season: React.FC = () => {
 
       <Phone pose={pose}>
         <div style={{ position: 'absolute', inset: 0 }}>
-          <div style={{ position: 'absolute', inset: 0, background: '#faf7f2' }} />
+          <DetailScreen item={itemById('i3')} childId="shira" condition={9} status="waiting" scroll={960} />
         </div>
         <div style={{ position: 'absolute', inset: 0, opacity: screenIn }}>
           <SwapScreen index={index} total={total} item={queue[index]} out={out} inP={index === 0 ? spr(f, b('screen'), { damping: 16, stiffness: 150 }) : inP} press={btnPress} />
         </div>
-        <ConditionSheet p={clamp(cond1)} value={f >= b('tapCond') + 2 ? 8 : 0} sub="עוד לא דורג – לחיצה על מספר שומרת וממשיכה" press={press(f, b('tapCond'))} skip />
+        <ConditionSheet p={clamp(cond1)} value={f >= b('tapCond') + 2 ? 8 : null} sub="עוד לא דורג – לחיצה על מספר שומרת וממשיכה" />
         <TransferSheet p={clamp(transferS)} exclude="yehuda" title="למי עובר ״מעיל רוח״?" swap press={{ id: 'moishi', p: press(f, b('tapChild')) }} />
-        <ConditionSheet p={clamp(cond2)} value={0} sub="עוד לא דורג – לחיצה על מספר שומרת וממשיכה" skip skipPress={press(f, b('tapSkip'))} />
+        <ConditionSheet p={clamp(cond2)} value={null} sub="עוד לא דורג – לחיצה על מספר שומרת וממשיכה" skipPress={press(f, b('tapSkip'))} />
         {taps.map((tp, k) => (
           <Tap key={k} x={tp.x} y={tp.y} f={f - tp.at} />
         ))}

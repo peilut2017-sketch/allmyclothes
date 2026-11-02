@@ -62,13 +62,13 @@ export const S7Shared: React.FC = () => {
       <svg width={1080} height={1920} style={{ position: 'absolute', inset: 0, overflow: 'visible' }}>
         <defs>
           <linearGradient id="lineG" x1="0" x2="1">
-            <stop offset="0" stopColor="#f59e0b" />
-            <stop offset="1" stopColor="#fbbf24" />
+            <stop offset="0" stopColor="#ef8a00" />
+            <stop offset="1" stopColor="#ffa62b" />
           </linearGradient>
         </defs>
         <path d={path} fill="none" stroke="url(#lineG)" strokeWidth={8} strokeLinecap="round" strokeDasharray="2 22" pathLength={1000} style={{ strokeDashoffset: -f * 2 }} opacity={draw * 0.9} />
-        <circle cx={A[0]} cy={A[1]} r={14 + sentGlow * 16} fill="#f59e0b" opacity={draw * (0.9 - sentGlow * 0.4)} />
-        <circle cx={B[0]} cy={B[1]} r={14 + arriveGlow * 16} fill="#f59e0b" opacity={draw * (0.9 - arriveGlow * 0.4)} />
+        <circle cx={A[0]} cy={A[1]} r={14 + sentGlow * 16} fill="#ef8a00" opacity={draw * (0.9 - sentGlow * 0.4)} />
+        <circle cx={B[0]} cy={B[1]} r={14 + arriveGlow * 16} fill="#ef8a00" opacity={draw * (0.9 - arriveGlow * 0.4)} />
       </svg>
 
       <Phone pose={left}>
@@ -85,7 +85,7 @@ export const S7Shared: React.FC = () => {
       </Phone>
 
       {pulsing && (
-        <div style={{ position: 'absolute', left: px - 55, top: py - 55, width: 110, height: 110, borderRadius: 26, overflow: 'hidden', boxShadow: '0 0 0 6px rgba(245,158,11,0.35), 0 16px 34px rgba(80,50,10,0.3)', transform: `scale(${0.7 + 0.3 * Math.sin(pulseT * Math.PI)})` }}>
+        <div style={{ position: 'absolute', left: px - 55, top: py - 55, width: 110, height: 110, borderRadius: 26, overflow: 'hidden', boxShadow: '0 0 0 6px rgba(239,138,0,0.35), 0 16px 34px rgba(0,0,0,0.22)', transform: `scale(${0.7 + 0.3 * Math.sin(pulseT * Math.PI)})` }}>
           <ProductShot kind={it.kind} color={it.color} accent={it.accent} bg={it.bg} size={96} />
         </div>
       )}

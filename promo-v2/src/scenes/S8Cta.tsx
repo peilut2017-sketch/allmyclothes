@@ -111,8 +111,8 @@ export const S8Cta: React.FC = () => {
             top: 1300,
             height: 150,
             borderRadius: 999,
-            background: 'linear-gradient(180deg, #fbbf24 0%, #f59e0b 60%, #ea8a06 100%)',
-            boxShadow: '0 24px 50px rgba(217,119,6,0.4), inset 0 3px 0 rgba(255,255,255,0.35)',
+            background: 'linear-gradient(180deg, #ffa62b 0%, #ef8a00 60%, #d97800 100%)',
+            boxShadow: '0 24px 50px rgba(239,138,0,0.38), inset 0 3px 0 rgba(255,255,255,0.3)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -130,7 +130,7 @@ export const S8Cta: React.FC = () => {
           <div style={{ position: 'absolute', top: -40, bottom: -40, width: 120, left: lerp(-200, 1000, shine), transform: 'skewX(-20deg)', background: 'linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.55) 50%, rgba(255,255,255,0) 100%)' }} />
         </div>
       )}
-      {url ? <SubLine text={url} f={f} inAt={b('button') + 6} top={1476} size={42} color={C.amber700} weight={700} /> : null}
+      {url ? <SubLine text={url} f={f} inAt={b('button') + 6} top={1476} size={42} color={C.accentHi} weight={700} /> : null}
       <SubLine text={copy('cta', 'tagline')} f={f} inAt={b('tagline')} top={url ? 1550 : 1500} size={46} color={C.g500} />
     </AbsoluteFill>
   );

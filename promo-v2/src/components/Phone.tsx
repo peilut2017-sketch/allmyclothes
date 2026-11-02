@@ -70,7 +70,7 @@ export function Phone({ pose, children, shadow = 1 }: { pose: PhonePose; childre
           height: SCREEN_H,
           borderRadius: 54,
           overflow: 'hidden',
-          background: '#faf7f2',
+          background: '#f2f2f5',
           isolation: 'isolate',
         }}
       >
@@ -155,7 +155,7 @@ export function Tap({ x, y, f }: { x: number; y: number; f: number }) {
           width: 52,
           height: 52,
           borderRadius: 99,
-          background: 'rgba(45,42,38,0.22)',
+          background: 'rgba(28,28,30,0.2)',
           border: '2px solid rgba(255,255,255,0.85)',
           boxShadow: '0 4px 14px rgba(0,0,0,0.18)',
           transform: `scale(${(0.7 + 0.3 * appear) * (1 - press * 0.22)})`,
@@ -171,7 +171,7 @@ export function Tap({ x, y, f }: { x: number; y: number; f: number }) {
             width: 52,
             height: 52,
             borderRadius: 99,
-            border: '3px solid rgba(245,158,11,0.9)',
+            border: '3px solid rgba(239,138,0,0.9)',
             transform: `scale(${1 + ring * 1.3})`,
             opacity: (1 - ring) * 0.9,
           }}

@@ -105,10 +105,10 @@ export function GarmentSprite({ item, x, y, rot, scale, opacity = 1, blur = 0 }:
 export function Tag({ text, x, y, p, rot = 0, tone = 'amber', size = 38 }: { text: string; x: number; y: number; p: number; rot?: number; tone?: 'amber' | 'sky' | 'rose' | 'ink' | 'emerald' | 'blue'; size?: number }) {
   if (p <= 0.001) return null;
   const tones = {
-    amber: ['#fff7e6', '#b45309', '#f59e0b'],
+    amber: ['#fff4e5', '#b35f00', '#ef8a00'],
     sky: ['#eaf6ff', '#075985', '#38bdf8'],
-    rose: ['#fff0f3', '#9f1239', '#f43f5e'],
-    ink: ['#ffffff', '#2d2a26', '#9ca3af'],
+    rose: ['#fdeced', '#b3262e', '#d9363e'],
+    ink: ['#ffffff', '#1c1c1e', '#8e8e93'],
     emerald: ['#ecfdf5', '#065f46', '#10b981'],
     blue: ['#eff6ff', '#1e40af', '#3b82f6'],
   }[tone];
@@ -128,7 +128,7 @@ export function Tag({ text, x, y, p, rot = 0, tone = 'amber', size = 38 }: { tex
         fontWeight: 700,
         whiteSpace: 'nowrap',
         direction: 'rtl',
-        boxShadow: '0 10px 30px rgba(80,50,10,0.14), 0 2px 6px rgba(80,50,10,0.08)',
+        boxShadow: '0 10px 30px rgba(0,0,0,0.10), 0 2px 6px rgba(0,0,0,0.06)',
         display: 'flex',
         alignItems: 'center',
         gap: 14,

@@ -138,19 +138,21 @@
         "cards": 0.3,
         "q": 0.3,
         "alert": 1.0,
-        "tapRow": 1.65,
-        "detailPush": 1.8,
-        "tapTransfer": 2.35,
-        "modal": 2.5,
-        "tapChild": 3.25,
-        "fly": 3.4,
-        "a": 4.0,
-        "landed": 4.5,
-        "tapCond": 4.95,
-        "condition": 5.1,
-        "tapClose": 5.95,
-        "tapStatus": 6.3,
-        "waiting": 6.4
+        "tapRow": 1.6,
+        "detail": 1.75,
+        "scrollCond": 2.25,
+        "dragCond": 2.75,
+        "scrollDown": 3.45,
+        "tapTransfer": 3.95,
+        "modal": 4.05,
+        "a": 4.4,
+        "tapChild": 4.6,
+        "fly": 4.75,
+        "landed": 5.7,
+        "tapStatus": 6.0,
+        "statusSheet": 6.1,
+        "tapWaiting": 6.65,
+        "waiting": 6.75
       },
       "vo": {
         "t": 0.8,
@@ -398,9 +400,28 @@
     },
     {
       "scene": "growth",
-      "beat": "detailPush",
+      "beat": "detail",
       "type": "whoosh",
       "gain": 0.25
+    },
+    {
+      "scene": "growth",
+      "beat": "scrollCond",
+      "type": "swipe",
+      "gain": 0.22
+    },
+    {
+      "scene": "growth",
+      "beat": "dragCond",
+      "type": "ticks",
+      "len": 0.5,
+      "gain": 0.35
+    },
+    {
+      "scene": "growth",
+      "beat": "scrollDown",
+      "type": "swipe",
+      "gain": 0.28
     },
     {
       "scene": "growth",
@@ -411,7 +432,7 @@
       "scene": "growth",
       "beat": "modal",
       "type": "swipe",
-      "gain": 0.3
+      "gain": 0.28
     },
     {
       "scene": "growth",
@@ -432,24 +453,18 @@
     },
     {
       "scene": "growth",
-      "beat": "tapCond",
-      "type": "tap"
-    },
-    {
-      "scene": "growth",
-      "beat": "condition",
-      "type": "ticks",
-      "len": 0.7,
-      "gain": 0.35
-    },
-    {
-      "scene": "growth",
-      "beat": "tapClose",
-      "type": "tap"
-    },
-    {
-      "scene": "growth",
       "beat": "tapStatus",
+      "type": "tap"
+    },
+    {
+      "scene": "growth",
+      "beat": "statusSheet",
+      "type": "swipe",
+      "gain": 0.25
+    },
+    {
+      "scene": "growth",
+      "beat": "tapWaiting",
       "type": "tap"
     },
     {
