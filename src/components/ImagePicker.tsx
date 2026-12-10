@@ -13,15 +13,28 @@ export function ImagePicker({ images, onChange }: ImagePickerProps) {
   const { uploadImage, imageUrls } = useData();
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [dragging, setDragging] = useState(false);
+  // dragenter/dragleave נורים גם על ילדי האלמנט; סופרים כדי שהסימון לא יהבהב
+  const dragDepth = useRef(0);
   const cameraRef = useRef<HTMLInputElement>(null);
   const galleryRef = useRef<HTMLInputElement>(null);
 
-  const handleFiles = async (files: FileList | null) => {
-    if (!files || files.length === 0) return;
+  const handleFiles = async (files: File[]) => {
+    if (files.length === 0 || uploading) return;
+    const room = MAX_IMAGES - images.length;
+    if (room <= 0) {
+      setError(`אפשר להעלות עד ${MAX_IMAGES} תמונות לפריט`);
+      return;
+    }
+    const imagesOnly = files.filter((f) => f.type.startsWith('image/'));
+    if (imagesOnly.length === 0) {
+      setError('אפשר להעלות רק קובצי תמונה');
+      return;
+    }
     setUploading(true);
-    setError(null);
+    setError(imagesOnly.length > room ? `התקבלו ${room} תמונות ראשונות, המקסימום לפריט הוא ${MAX_IMAGES}` : null);
     try {
-      const picked = Array.from(files).slice(0, MAX_IMAGES - images.length);
+      const picked = imagesOnly.slice(0, room);
       const paths: string[] = [];
       for (const file of picked) {
         const path = await uploadImage(file);
@@ -35,11 +48,38 @@ export function ImagePicker({ images, onChange }: ImagePickerProps) {
     }
   };
 
+  const hasFiles = (e: React.DragEvent) => Array.from(e.dataTransfer?.types ?? []).includes('Files');
+  const dropProps = {
+    onDragEnter: (e: React.DragEvent) => {
+      if (!hasFiles(e)) return;
+      e.preventDefault();
+      dragDepth.current += 1;
+      setDragging(true);
+    },
+    onDragOver: (e: React.DragEvent) => {
+      if (!hasFiles(e)) return;
+      e.preventDefault(); // בלי זה הדפדפן לא מאפשר שחרור
+      e.dataTransfer.dropEffect = uploading || images.length >= MAX_IMAGES ? 'none' : 'copy';
+    },
+    onDragLeave: (e: React.DragEvent) => {
+      if (!hasFiles(e)) return;
+      dragDepth.current = Math.max(0, dragDepth.current - 1);
+      if (dragDepth.current === 0) setDragging(false);
+    },
+    onDrop: (e: React.DragEvent) => {
+      if (!hasFiles(e)) return;
+      e.preventDefault();
+      dragDepth.current = 0;
+      setDragging(false);
+      void handleFiles(Array.from(e.dataTransfer.files));
+    },
+  };
+
   const remove = (path: string) => onChange(images.filter((p) => p !== path));
   const makeCover = (path: string) => onChange([path, ...images.filter((p) => p !== path)]);
 
   return (
-    <div>
+    <div {...dropProps} className="relative">
       <input
         ref={cameraRef}
         type="file"
@@ -47,7 +87,7 @@ export function ImagePicker({ images, onChange }: ImagePickerProps) {
         capture="environment"
         hidden
         onChange={(e) => {
-          void handleFiles(e.target.files);
+          void handleFiles(Array.from(e.target.files ?? []));
           e.target.value = '';
         }}
       />
@@ -58,7 +98,7 @@ export function ImagePicker({ images, onChange }: ImagePickerProps) {
         multiple
         hidden
         onChange={(e) => {
-          void handleFiles(e.target.files);
+          void handleFiles(Array.from(e.target.files ?? []));
           e.target.value = '';
         }}
       />
@@ -147,7 +187,22 @@ export function ImagePicker({ images, onChange }: ImagePickerProps) {
           </p>
         </>
       )}
-      {error && <p className="mt-2 text-sm text-rose-600 dark:text-rose-300">{error}</p>}
+      {images.length === 0 && (
+        <p className="mt-2 hidden text-center text-xs text-gray-500 [@media(pointer:fine)]:block">או גררו קובצי תמונה לכאן</p>
+      )}
+      {error && <p role="alert" className="mt-2 text-sm text-rose-600 dark:text-rose-300">{error}</p>}
+      {dragging && (
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute -inset-1 z-10 flex items-center justify-center rounded-2xl border-2 border-dashed text-sm font-bold backdrop-blur-sm ${
+            images.length >= MAX_IMAGES
+              ? 'border-gray-300 bg-gray-100/90 text-gray-500'
+              : 'border-amber-500 bg-amber-500/15 text-amber-600'
+          }`}
+        >
+          {images.length >= MAX_IMAGES ? `אפשר עד ${MAX_IMAGES} תמונות` : 'שחררו כדי להעלות'}
+        </div>
+      )}
     </div>
   );
 }
