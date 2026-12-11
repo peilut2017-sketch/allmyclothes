@@ -1,8 +1,10 @@
 import { useMemo, useState, type FormEvent } from 'react';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { PageHeader } from '../components/PageHeader';
 import { useData } from '../context/DataContext';
 import { ImagePicker } from '../components/ImagePicker';
+import { LinkImport } from '../components/LinkImport';
+import { extractUrl } from '../lib/productLink';
 import { ConditionPicker } from '../components/ConditionPicker';
 import { FitPicker } from '../components/FitDots';
 import { LOCATION_SUGGESTIONS, SEASONS, SEASON_ORDER, SIZE_FITS, STATUSES, STATUS_ORDER, SIZE_SUGGESTIONS } from '../lib/constants';
@@ -44,6 +46,13 @@ export function ItemFormPage() {
     images: duplicateOf ? [] : (source?.images ?? []),
     ...navState?.prefill,
   }));
+  // שיתוף מאפליקציה של חנות (Share Target): ‎/add?url=...‎ או קישור בתוך text
+  const [searchParams] = useSearchParams();
+  const sharedUrl = editing
+    ? null
+    : searchParams.get('url') || extractUrl(searchParams.get('text')) || extractUrl(searchParams.get('title'));
+  // המידות שנמצאו בדף המוצר – מוצגות כצ'יפים לבחירה מהירה
+  const [linkSizes, setLinkSizes] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -124,6 +133,20 @@ export function ItemFormPage() {
       <PageHeader title={editing ? 'עריכת פריט' : duplicateOf ? 'שכפול פריט' : fromShopping ? 'מה צריך לקנות?' : 'פריט חדש'} back />
 
       <form onSubmit={(e) => void submit(e)} className="mx-auto max-w-lg space-y-5 px-4">
+        {!editing && (
+          <LinkImport
+            initialUrl={sharedUrl}
+            imagesRoom={4 - form.images.length}
+            onFill={(patch, product) => {
+              setForm((f) => ({ ...f, ...patch }));
+              setLinkSizes(product.sizes);
+            }}
+            onImage={(path) =>
+              setForm((f) => (f.images.length >= 4 || f.images.includes(path) ? f : { ...f, images: [...f.images, path] }))
+            }
+          />
+        )}
+
         <ImagePicker images={form.images} onChange={(imgs) => set('images', imgs)} />
 
         <Field label="שם הפריט *">
@@ -195,6 +218,27 @@ export function ItemFormPage() {
             </select>
           </Field>
         </div>
+        {linkSizes.length > 0 && (
+          <div className="-mt-2">
+            <p className="mb-1.5 text-xs font-semibold text-gray-500">המידות באתר – באיזו קניתם?</p>
+            <div className="flex flex-wrap gap-1.5">
+              {linkSizes.map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  onClick={() => set('size_label', s)}
+                  className={`rounded-full px-3 py-1.5 text-sm font-semibold transition active:scale-95 ${
+                    form.size_label === s
+                      ? 'bg-amber-500 text-white'
+                      : 'bg-card text-gray-600 ring-1 ring-inset ring-gray-200'
+                  }`}
+                >
+                  {s}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
 
         <Field label="איך הגזרה ביחס למידה? 📏">
           <FitPicker value={form.size_fit} onChange={(v) => set('size_fit', v)} />
